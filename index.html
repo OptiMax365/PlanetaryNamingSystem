@@ -1,393 +1,227 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Planetary Naming Language System</title>
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PLANETARY LANGUAGE SYSTEM | ORIGIN NODE</title>
 <style>
-    *{
-        margin:0;
-        padding:0;
-        box-sizing:border-box;
-        font-family:Arial, Helvetica, sans-serif;
-    }
+:root { 
+  --bg: #05070a; --text: #e0e8ff; --accent: #00f3ff; --dim: #3a4055; 
+  --success: #00ff9d; --warn: #ffaa00; 
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: 'Courier New', monospace; overflow-x: hidden; }
 
-    body{
-        background:#050816;
-        color:white;
-        overflow-x:hidden;
-    }
+/* 🌍 ORIGIN STATUS BAR (Fixed Top) */
+#origin-status {
+  position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+  background: linear-gradient(180deg, #0a0d14 0%, #06080c 100%);
+  border-bottom: 1px solid var(--accent);
+  padding: 10px 15px;
+  display: flex; flex-direction: column; gap: 6px;
+  box-shadow: 0 4px 20px rgba(0, 243, 255, 0.15);
+  transition: opacity 0.3s;
+}
+.status-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.origin-badge { font-weight: bold; color: var(--accent); letter-spacing: 1px; font-size: 0.85em; }
+.status-indicator { display: flex; align-items: center; gap: 8px; }
+.pulse-dot {
+  width: 10px; height: 10px; background: var(--success); border-radius: 50%;
+  animation: pulse 1.5s infinite ease-in-out;
+  box-shadow: 0 0 10px var(--success);
+}
+@keyframes pulse { 0%, 100% { opacity: 0.4; transform: scale(0.8); } 50% { opacity: 1; transform: scale(1.2); } }
+.status-text { font-size: 0.85em; color: #8899bb; transition: opacity 0.3s; }
+.data-flow-bar {
+  height: 4px; background: #11151f; border-radius: 2px; overflow: hidden; position: relative;
+}
+.data-stream {
+  position: absolute; top: 0; left: 0; height: 100%; width: 35%;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  animation: dataFlow 2s infinite linear;
+}
+@keyframes dataFlow { 0% { left: -35%; } 100% { left: 100%; } }
+.connection-meta { font-size: 0.75em; color: var(--dim); text-align: right; transition: opacity 0.3s; }
 
-    .hero{
-        min-height:100vh;
-        display:flex;
-        flex-direction:column;
-        justify-content:center;
-        align-items:center;
-        text-align:center;
-        padding:40px;
-        background:
-        radial-gradient(circle at top,#182848 0%,#050816 60%);
-    }
+/* 🌐 EARTH TABS */
+#topbar { 
+  position: fixed; top: 72px; left: 0; width: 100%; z-index: 900; 
+  display: flex; background: #0b0e14; padding: 0; border-bottom: 1px solid var(--dim); 
+}
+.earth-tab { 
+  flex: 1; text-align: center; padding: 10px 5px; cursor: pointer; 
+  border: 1px solid var(--dim); color: var(--dim); transition: 0.3s; font-size: 0.9em;
+}
+.earth-tab.active { border-color: var(--accent); color: var(--accent); background: #0f1520; }
+.earth-tab:hover { background: #151a25; }
 
-    h1{
-        font-size:4rem;
-        line-height:1.1;
-        background:linear-gradient(90deg,#00ffe0,#8f6bff,#ff5ea8);
-        -webkit-background-clip:text;
-        -webkit-text-fill-color:transparent;
-        margin-bottom:20px;
-    }
-
-    .subtitle{
-        max-width:900px;
-        font-size:1.2rem;
-        opacity:0.8;
-        line-height:1.7;
-        margin-bottom:40px;
-    }
-
-    .container{
-        width:100%;
-        max-width:1100px;
-        display:grid;
-        grid-template-columns:1fr 1fr;
-        gap:30px;
-        margin-top:20px;
-    }
-
-    .panel{
-        background:rgba(255,255,255,0.05);
-        border:1px solid rgba(255,255,255,0.1);
-        border-radius:20px;
-        padding:25px;
-        backdrop-filter:blur(12px);
-        box-shadow:0 0 20px rgba(0,255,255,0.08);
-    }
-
-    textarea{
-        width:100%;
-        min-height:180px;
-        background:#0c1025;
-        border:none;
-        outline:none;
-        color:white;
-        border-radius:12px;
-        padding:20px;
-        font-size:1rem;
-        resize:none;
-    }
-
-    button{
-        margin-top:20px;
-        width:100%;
-        padding:15px;
-        border:none;
-        border-radius:12px;
-        background:linear-gradient(90deg,#00ffe0,#8f6bff);
-        color:white;
-        font-size:1rem;
-        cursor:pointer;
-        transition:0.3s;
-        font-weight:bold;
-    }
-
-    button:hover{
-        transform:scale(1.02);
-        box-shadow:0 0 20px rgba(143,107,255,0.5);
-    }
-
-    .output{
-        margin-top:20px;
-        display:flex;
-        flex-direction:column;
-        gap:15px;
-    }
-
-    .version{
-        background:#0c1025;
-        padding:15px;
-        border-radius:12px;
-        border-left:4px solid #00ffe0;
-        animation:fade 0.5s ease;
-    }
-
-    .logic{
-        margin-top:80px;
-        max-width:1100px;
-        width:100%;
-    }
-
-    .logic h2{
-        margin-bottom:25px;
-        font-size:2rem;
-        color:#00ffe0;
-    }
-
-    .logic-grid{
-        display:grid;
-        grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-        gap:20px;
-    }
-
-    .logic-card{
-        background:rgba(255,255,255,0.05);
-        padding:20px;
-        border-radius:15px;
-        border:1px solid rgba(255,255,255,0.1);
-    }
-
-    .logic-card h3{
-        margin-bottom:10px;
-        color:#8f6bff;
-    }
-
-    footer{
-        text-align:center;
-        padding:40px;
-        opacity:0.5;
-    }
-
-    @keyframes fade{
-        from{
-            opacity:0;
-            transform:translateY(10px);
-        }
-        to{
-            opacity:1;
-            transform:translateY(0);
-        }
-    }
-
-    @media(max-width:900px){
-        .container{
-            grid-template-columns:1fr;
-        }
-
-        h1{
-            font-size:2.5rem;
-        }
-    }
+/* 📡 MAIN CONTENT */
+#canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; opacity: 0.35; pointer-events: none; }
+#main { 
+  position: relative; z-index: 1; margin-top: 120px; padding: 20px; 
+  display: flex; flex-direction: column; height: calc(100vh - 120px); 
+}
+#input-area { margin-bottom: 15px; }
+#input-area input { 
+  background: #0d111a; border: 1px solid var(--dim); color: var(--accent); 
+  padding: 12px; width: 100%; font-family: inherit; font-size: 1em; outline: none; 
+}
+#input-area input:focus { border-color: var(--accent); box-shadow: 0 0 8px rgba(0,243,255,0.3); }
+#broadcast { 
+  flex: 1; background: #080b12; border: 1px solid var(--dim); padding: 15px; 
+  overflow-y: auto; line-height: 1.6; scrollbar-width: thin; scrollbar-color: var(--dim) #05070a; 
+}
+.line { margin: 6px 0; padding: 6px; border-left: 2px solid var(--dim); background: rgba(255,255,255,0.02); }
+.line:nth-child(odd) { border-left-color: var(--accent); }
+.meta { color: var(--dim); font-size: 0.8em; margin-right: 8px; }
 </style>
 </head>
 <body>
 
-<section class="hero">
-
-    <h1>Planetary Naming Language System</h1>
-
-    <p class="subtitle">
-        A living language engine where English evolves through compression,
-        rhythm, emotion, spacing, sound mutation, symbolic fusion,
-        and planetary pattern logic.
-    </p>
-
-    <div class="container">
-
-        <div class="panel">
-            <h2>Input Language</h2>
-
-            <textarea id="inputText" placeholder="Type something like: How Are You"></textarea>
-
-            <button onclick="generateLanguage()">
-                Generate Future English
-            </button>
-        </div>
-
-        <div class="panel">
-            <h2>Evolution Output</h2>
-
-            <div class="output" id="output"></div>
-        </div>
-
+<!-- 🌍 ORIGIN & DATA CONNECTION STATUS -->
+<div id="origin-status">
+  <div class="status-header">
+    <span class="origin-badge">🌍 ORIGIN NODE: ACTIVE</span>
+    <div class="status-indicator">
+      <span class="pulse-dot"></span>
+      <span class="status-text" id="conn-text">CONNECTING FORWARD...</span>
     </div>
+  </div>
+  <div class="data-flow-bar"><div class="data-stream"></div></div>
+  <div class="connection-meta" id="conn-meta">📡 Uplink: Establishing | 🌐 Planetary Network: Syncing Origin</div>
+</div>
 
-    <div class="logic">
+<!-- 🌐 PLANETARY TABS -->
+<div id="topbar">
+  <div class="earth-tab active" data-earth="1">Earth1</div>
+  <div class="earth-tab" data-earth="2">Earth2</div>
+  <div class="earth-tab" data-earth="3">Earth3</div>
+  <div class="earth-tab" data-earth="4">Earth4</div>
+  <div class="earth-tab" data-earth="5">Earth5</div>
+  <div class="earth-tab" data-earth="6">Earth6</div>
+  <div class="earth-tab" data-earth="7">Earth7</div>
+  <div class="earth-tab" data-earth="8">Earth8</div>
+</div>
 
-        <h2>Language Evolution Logics</h2>
-
-        <div class="logic-grid">
-
-            <div class="logic-card">
-                <h3>1. Compression Logic</h3>
-                <p>
-                    Words collapse into shorter symbolic forms.
-                    Example:
-                    "How Are You" → "Haryu"
-                </p>
-            </div>
-
-            <div class="logic-card">
-                <h3>2. Rhythm Logic</h3>
-                <p>
-                    Language follows beat and pulse patterns.
-                    Example:
-                    "How Are You" → "Ha-Ru-Yo"
-                </p>
-            </div>
-
-            <div class="logic-card">
-                <h3>3. Emotional Encoding</h3>
-                <p>
-                    Emotion modifies spelling and sound.
-                    Example:
-                    "Hello" → "Helóva"
-                </p>
-            </div>
-
-            <div class="logic-card">
-                <h3>4. Planetary Fusion</h3>
-                <p>
-                    Human speech merges with cosmic symbols.
-                    Example:
-                    "Friend" → "Frion"
-                </p>
-            </div>
-
-            <div class="logic-card">
-                <h3>5. Sound Drift</h3>
-                <p>
-                    Letters mutate toward smoother sound flow.
-                    Example:
-                    "Beautiful" → "Byutal"
-                </p>
-            </div>
-
-            <div class="logic-card">
-                <h3>6. Symbolic Language</h3>
-                <p>
-                    Symbols replace emotional words.
-                    Example:
-                    "Love" → "∞V"
-                </p>
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-<footer>
-    Planetary Naming Language System • Living English Evolution Engine
-</footer>
+<canvas id="canvas"></canvas>
+<div id="main">
+  <div id="input-area">
+    <input type="text" id="seed" placeholder="Enter phrase or leave empty for auto-broadcast..." value="HOW ARE YOU">
+  </div>
+  <div id="broadcast"></div>
+</div>
 
 <script>
+// 🌀 L4: CHRONO-SPIRAL GENERATOR (Continuous Time Spiral)
+const canvas = document.getElementById('canvas');
+const ctx = canvas.getContext('2d');
+let width, height;
+function resize() { width = canvas.width = window.innerWidth; height = canvas.height = window.innerHeight; }
+window.addEventListener('resize', resize); resize();
 
-function generateLanguage(){
+const spiralPoints = [];
+const maxPoints = 2000;
+const timeScale = 0.002;
+function drawSpiral(t) {
+  ctx.fillStyle = 'rgba(5,7,10,0.15)';
+  ctx.fillRect(0, 0, width, height);
+  const cx = width/2, cy = height/2;
+  const r = t * timeScale * 1.5;
+  const theta = t * timeScale * 0.8;
+  const x = cx + r * Math.cos(theta);
+  const y = cy + r * Math.sin(theta);
+  spiralPoints.push({x,y,t});
+  if(spiralPoints.length > maxPoints) spiralPoints.shift();
+  
+  ctx.beginPath();
+  ctx.strokeStyle = '#00f3ff';
+  ctx.lineWidth = 1.5;
+  for(let i=1; i<spiralPoints.length; i++) {
+    ctx.moveTo(spiralPoints[i-1].x, spiralPoints[i-1].y);
+    ctx.lineTo(spiralPoints[i].x, spiralPoints[i].y);
+  }
+  ctx.stroke();
+  requestAnimationFrame(t => drawSpiral(t));
+}
+requestAnimationFrame(t => drawSpiral(t));
 
-    const input = document.getElementById("inputText").value;
+// 🌍 L5: PLANETARY LEXICON SHIFTS (Earth1-Earth8)
+const earthFilters = [
+  t => t.replace(/ /g,'').toLowerCase(),
+  t => t.split('').map((c,i)=> i%2?c.toLowerCase():c.toUpperCase()).join(''),
+  t => t.split(' ').map(w=> w[0]+w.slice(1).toLowerCase()).join(''),
+  t => t.replace(/([a-zA-Z])/g, (m,i)=> String.fromCharCode(m.charCodeAt(0)+1)),
+  t => t.split('').reverse().join(''),
+  t => t.replace(/([a-zA-Z]{2})/g, '$1-'),
+  t => t.replace(/[aeiou]/gi, '*'),
+  t => t.split('').map((c,i)=> c.repeat(i%3+1)).join('')
+];
 
-    const output = document.getElementById("output");
-
-    output.innerHTML = "";
-
-    if(input.trim() === ""){
-        output.innerHTML = `
-            <div class="version">
-                Please enter a phrase.
-            </div>
-        `;
-        return;
-    }
-
-    const versions = [];
-
-    // Compression Logic
-    versions.push({
-        title:"Compression Logic",
-        text:compress(input)
-    });
-
-    // Rhythm Logic
-    versions.push({
-        title:"Rhythm Logic",
-        text:rhythm(input)
-    });
-
-    // Emotional Logic
-    versions.push({
-        title:"Emotional Encoding",
-        text:emotion(input)
-    });
-
-    // Planetary Logic
-    versions.push({
-        title:"Planetary Fusion",
-        text:planetary(input)
-    });
-
-    // Sound Drift
-    versions.push({
-        title:"Sound Drift",
-        text:soundDrift(input)
-    });
-
-    versions.forEach(v => {
-
-        output.innerHTML += `
-            <div class="version">
-                <strong>${v.title}</strong><br><br>
-                ${v.text}
-            </div>
-        `;
-
-    });
-
+// 🔁 L1-L3, L7: LANGUAGE ENGINE
+function applyLogics(phrase, earthIndex) {
+  let current = phrase;
+  current = current.replace(/\s+/g, ' ').trim();
+  current = earthFilters[earthIndex-1](current);
+  const anchor = `[Meaning: ${phrase}]`;
+  return `${current} ${anchor}`;
 }
 
-function compress(text){
+// 📡 L6, L8: BROADCAST ROUTER
+const channels = ['POEMS','Lyrics','Voices','Sounds','Signals','Environments','Pictures','Images'];
+let broadcastLog = document.getElementById('broadcast');
 
-    return text
-    .replace(/how/gi,"ha")
-    .replace(/are/gi,"r")
-    .replace(/you/gi,"yu")
-    .replace(/\s+/g,"")
-    .toLowerCase();
-
+function addLine(text, meta) {
+  const div = document.createElement('div');
+  div.className = 'line';
+  div.innerHTML = `<span class="meta">${meta}</span> ${text}`;
+  broadcastLog.prepend(div);
+  if(broadcastLog.children.length > 60) broadcastLog.lastChild.remove();
 }
 
-function rhythm(text){
-
-    return text
-    .split(" ")
-    .map(word => word.slice(0,2) + "-")
-    .join("")
-    .replace(/-$/,"");
-
+function generateBroadcast() {
+  const seed = document.getElementById('seed').value || 'TODAY IS WONDERFUL';
+  const earth = document.querySelector('.earth-tab.active').dataset.earth;
+  const channel = channels[Math.floor(Math.random()*channels.length)];
+  const logic = applyLogics(seed, earth);
+  const timestamp = new Date().toISOString().slice(11,19);
+  addLine(logic, `📡 ${channel} | 🌍 Earth${earth} | ⏱ ${timestamp} | 🌀 SpiralTime: ${performance.now().toFixed(0)}`);
 }
 
-function emotion(text){
+// TAB SWITCHING
+document.querySelectorAll('.earth-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.earth-tab').forEach(t=>t.classList.remove('active'));
+    tab.classList.add('active');
+  });
+});
 
-    return text
-    .replace(/o/gi,"óva")
-    .replace(/e/gi,"é")
-    .replace(/a/gi,"á");
+// 🌐 ORIGIN CONNECTION SIMULATION & FORWARD SYNC
+const connText = document.getElementById('conn-text');
+const connMeta = document.getElementById('conn-meta');
+const states = [
+  { txt: "ESTABLISHING ORIGIN LINK...", meta: "📡 Uplink: Active | 🌐 Nodes: Scanning..." },
+  { txt: "FORWARD SYNC: CONNECTING...", meta: "📡 Data Stream: Flowing | 🌐 Nodes: 12 Linked" },
+  { txt: "PLANETARY NETWORK: LIVE...", meta: "📡 Broadcast: Origin → All | 🌐 Nodes: 48 Linked" },
+  { txt: "UPDATING: DATA INGESTION...", meta: "📡 Cache: Refreshing | 🌐 Nodes: 128 Linked" },
+  { txt: "ORIGIN STABLE. FORWARDING...", meta: "📡 Sync: Continuous | 🌐 Nodes: 256+ Linked" },
+  { txt: "IMAGINATION BROADCAST: ACTIVE", meta: "📡 Origin Core: Online | 🌐 Forward Path: Open" }
+];
+let stateIdx = 0;
+setInterval(() => {
+  connText.style.opacity = 0;
+  connMeta.style.opacity = 0;
+  setTimeout(() => {
+    stateIdx = (stateIdx + 1) % states.length;
+    connText.textContent = states[stateIdx].txt;
+    connMeta.textContent = states[stateIdx].meta;
+    connText.style.opacity = 1;
+    connMeta.style.opacity = 1;
+  }, 300);
+}, 3500);
 
-}
-
-function planetary(text){
-
-    return text
-    .replace(/friend/gi,"Frion")
-    .replace(/human/gi,"Hu-Ma")
-    .replace(/earth/gi,"Eryth")
-    .replace(/you/gi,"Yun");
-
-}
-
-function soundDrift(text){
-
-    return text
-    .replace(/th/gi,"z")
-    .replace(/oo/gi,"u")
-    .replace(/ph/gi,"f")
-    .replace(/c/gi,"k");
-
-}
-
+// AUTO-BROADCAST LOOP
+setInterval(generateBroadcast, 2500);
+generateBroadcast(); // initial pulse
 </script>
-
 </body>
 </html>
