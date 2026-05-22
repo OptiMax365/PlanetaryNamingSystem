@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Planetary Naming Language System</title>
+
+<style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family:Arial, Helvetica, sans-serif;
+    }
+
+    body{
+        background:#050816;
+        color:white;
+        overflow-x:hidden;
+    }
+
+    .hero{
+        min-height:100vh;
+        display:flex;
+        flex-direction:column;
+        justify-content:center;
+        align-items:center;
+        text-align:center;
+        padding:40px;
+        background:
+        radial-gradient(circle at top,#182848 0%,#050816 60%);
+    }
+
+    h1{
+        font-size:4rem;
+        line-height:1.1;
+        background:linear-gradient(90deg,#00ffe0,#8f6bff,#ff5ea8);
+        -webkit-background-clip:text;
+        -webkit-text-fill-color:transparent;
+        margin-bottom:20px;
+    }
+
+    .subtitle{
+        max-width:900px;
+        font-size:1.2rem;
+        opacity:0.8;
+        line-height:1.7;
+        margin-bottom:40px;
+    }
+
+    .container{
+        width:100%;
+        max-width:1100px;
+        display:grid;
+        grid-template-columns:1fr 1fr;
+        gap:30px;
+        margin-top:20px;
+    }
+
+    .panel{
+        background:rgba(255,255,255,0.05);
+        border:1px solid rgba(255,255,255,0.1);
+        border-radius:20px;
+        padding:25px;
+        backdrop-filter:blur(12px);
+        box-shadow:0 0 20px rgba(0,255,255,0.08);
+    }
+
+    textarea{
+        width:100%;
+        min-height:180px;
+        background:#0c1025;
+        border:none;
+        outline:none;
+        color:white;
+        border-radius:12px;
+        padding:20px;
+        font-size:1rem;
+        resize:none;
+    }
+
+    button{
+        margin-top:20px;
+        width:100%;
+        padding:15px;
+        border:none;
+        border-radius:12px;
+        background:linear-gradient(90deg,#00ffe0,#8f6bff);
+        color:white;
+        font-size:1rem;
+        cursor:pointer;
+        transition:0.3s;
+        font-weight:bold;
+    }
+
+    button:hover{
+        transform:scale(1.02);
+        box-shadow:0 0 20px rgba(143,107,255,0.5);
+    }
+
+    .output{
+        margin-top:20px;
+        display:flex;
+        flex-direction:column;
+        gap:15px;
+    }
+
+    .version{
+        background:#0c1025;
+        padding:15px;
+        border-radius:12px;
+        border-left:4px solid #00ffe0;
+        animation:fade 0.5s ease;
+    }
+
+    .logic{
+        margin-top:80px;
+        max-width:1100px;
+        width:100%;
+    }
+
+    .logic h2{
+        margin-bottom:25px;
+        font-size:2rem;
+        color:#00ffe0;
+    }
+
+    .logic-grid{
+        display:grid;
+        grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+        gap:20px;
+    }
+
+    .logic-card{
+        background:rgba(255,255,255,0.05);
+        padding:20px;
+        border-radius:15px;
+        border:1px solid rgba(255,255,255,0.1);
+    }
+
+    .logic-card h3{
+        margin-bottom:10px;
+        color:#8f6bff;
+    }
+
+    footer{
+        text-align:center;
+        padding:40px;
+        opacity:0.5;
+    }
+
+    @keyframes fade{
+        from{
+            opacity:0;
+            transform:translateY(10px);
+        }
+        to{
+            opacity:1;
+            transform:translateY(0);
+        }
+    }
+
+    @media(max-width:900px){
+        .container{
+            grid-template-columns:1fr;
+        }
+
+        h1{
+            font-size:2.5rem;
+        }
+    }
+</style>
+</head>
+<body>
+
+<section class="hero">
+
+    <h1>Planetary Naming Language System</h1>
+
+    <p class="subtitle">
+        A living language engine where English evolves through compression,
+        rhythm, emotion, spacing, sound mutation, symbolic fusion,
+        and planetary pattern logic.
+    </p>
+
+    <div class="container">
+
+        <div class="panel">
+            <h2>Input Language</h2>
+
+            <textarea id="inputText" placeholder="Type something like: How Are You"></textarea>
+
+            <button onclick="generateLanguage()">
+                Generate Future English
+            </button>
+        </div>
+
+        <div class="panel">
+            <h2>Evolution Output</h2>
+
+            <div class="output" id="output"></div>
+        </div>
+
+    </div>
+
+    <div class="logic">
+
+        <h2>Language Evolution Logics</h2>
+
+        <div class="logic-grid">
+
+            <div class="logic-card">
+                <h3>1. Compression Logic</h3>
+                <p>
+                    Words collapse into shorter symbolic forms.
+                    Example:
+                    "How Are You" → "Haryu"
+                </p>
+            </div>
+
+            <div class="logic-card">
+                <h3>2. Rhythm Logic</h3>
+                <p>
+                    Language follows beat and pulse patterns.
+                    Example:
+                    "How Are You" → "Ha-Ru-Yo"
+                </p>
+            </div>
+
+            <div class="logic-card">
+                <h3>3. Emotional Encoding</h3>
+                <p>
+                    Emotion modifies spelling and sound.
+                    Example:
+                    "Hello" → "Helóva"
+                </p>
+            </div>
+
+            <div class="logic-card">
+                <h3>4. Planetary Fusion</h3>
+                <p>
+                    Human speech merges with cosmic symbols.
+                    Example:
+                    "Friend" → "Frion"
+                </p>
+            </div>
+
+            <div class="logic-card">
+                <h3>5. Sound Drift</h3>
+                <p>
+                    Letters mutate toward smoother sound flow.
+                    Example:
+                    "Beautiful" → "Byutal"
+                </p>
+            </div>
+
+            <div class="logic-card">
+                <h3>6. Symbolic Language</h3>
+                <p>
+                    Symbols replace emotional words.
+                    Example:
+                    "Love" → "∞V"
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+    Planetary Naming Language System • Living English Evolution Engine
+</footer>
+
+<script>
+
+function generateLanguage(){
+
+    const input = document.getElementById("inputText").value;
+
+    const output = document.getElementById("output");
+
+    output.innerHTML = "";
+
+    if(input.trim() === ""){
+        output.innerHTML = `
+            <div class="version">
+                Please enter a phrase.
+            </div>
+        `;
+        return;
+    }
+
+    const versions = [];
+
+    // Compression Logic
+    versions.push({
+        title:"Compression Logic",
+        text:compress(input)
+    });
+
+    // Rhythm Logic
+    versions.push({
+        title:"Rhythm Logic",
+        text:rhythm(input)
+    });
+
+    // Emotional Logic
+    versions.push({
+        title:"Emotional Encoding",
+        text:emotion(input)
+    });
+
+    // Planetary Logic
+    versions.push({
+        title:"Planetary Fusion",
+        text:planetary(input)
+    });
+
+    // Sound Drift
+    versions.push({
+        title:"Sound Drift",
+        text:soundDrift(input)
+    });
+
+    versions.forEach(v => {
+
+        output.innerHTML += `
+            <div class="version">
+                <strong>${v.title}</strong><br><br>
+                ${v.text}
+            </div>
+        `;
+
+    });
+
+}
+
+function compress(text){
+
+    return text
+    .replace(/how/gi,"ha")
+    .replace(/are/gi,"r")
+    .replace(/you/gi,"yu")
+    .replace(/\s+/g,"")
+    .toLowerCase();
+
+}
+
+function rhythm(text){
+
+    return text
+    .split(" ")
+    .map(word => word.slice(0,2) + "-")
+    .join("")
+    .replace(/-$/,"");
+
+}
+
+function emotion(text){
+
+    return text
+    .replace(/o/gi,"óva")
+    .replace(/e/gi,"é")
+    .replace(/a/gi,"á");
+
+}
+
+function planetary(text){
+
+    return text
+    .replace(/friend/gi,"Frion")
+    .replace(/human/gi,"Hu-Ma")
+    .replace(/earth/gi,"Eryth")
+    .replace(/you/gi,"Yun");
+
+}
+
+function soundDrift(text){
+
+    return text
+    .replace(/th/gi,"z")
+    .replace(/oo/gi,"u")
+    .replace(/ph/gi,"f")
+    .replace(/c/gi,"k");
+
+}
+
+</script>
+
+</body>
+</html>
